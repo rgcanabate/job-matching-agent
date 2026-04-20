@@ -1,4 +1,4 @@
-# job-hunter-agent
+# job-matching-agent
 
 An AI agent that searches for AI/LLM job offers in Barcelona daily, 
 scores them against my profile, and sends a summary via Telegram.
@@ -12,17 +12,18 @@ Three LangGraph nodes running in sequence:
 fetch_jobs → score_jobs → send_summary
 ```
 
-1. **fetch_jobs** — queries Adzuna API with multiple search terms 
-   (LLM, AI engineer, AI developer) and deduplicates results
-2. **score_jobs** — sends offers to Claude Haiku, which scores each 
-   one 1-10 based on stack fit, location, and role type
-3. **send_summary** — formats the top 5 and delivers them via Telegram
+1. **fetch_jobs** — queries 5 sources (Adzuna, Himalayas, Remotive, 
+   RemoteOK, Arbeitnow) with "Agentic AI" and "AI Engineer", 
+   deduplicates and interleaves results via round-robin
+2. **score_jobs** — sends top 50 offers to Claude Haiku, which scores 
+   each one 1-10 based on stack fit, location, and role type
+3. **send_summary** — formats the top 10 and delivers them via Telegram
 
 ## Stack
 
 - **LangGraph** — agent orchestration and state management
 - **Claude Haiku** (Anthropic) — job scoring and analysis
-- **Adzuna API** — job listings source
+- **Adzuna, Himalayas, Remotive, RemoteOK, Arbeitnow** — job listing sources
 - **Telegram Bot API** — daily delivery
 - **Python** + python-dotenv
 
@@ -42,7 +43,7 @@ TELEGRAM_BOT_TOKEN=your_token
 TELEGRAM_CHAT_ID=your_chat_id
 ```
 ```bash
-python3 job_hunter.py
+python3 job_matching.py
 ```
 
 ## What I learned

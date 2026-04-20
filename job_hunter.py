@@ -1,5 +1,5 @@
 """
-Job Hunter Agent — LangGraph + Adzuna + Claude + Telegram
+Job Matching Agent — LangGraph + Adzuna + Claude + Telegram
 Busca ofertas de AI/LLM en Barcelona, las puntúa según tu perfil y te manda
 un resumen diario por Telegram.
 """
@@ -401,7 +401,7 @@ def send_summary(state: JobHunterState) -> dict:
         return {"summary_sent": False}
 
     # Construir mensaje en HTML (más robusto que MarkdownV2 para Telegram)
-    lines = ["🤖 <b>Job Hunter — Resumen Diario</b>\n"]
+    lines = ["🤖 <b>Job Matching — Resumen Diario</b>\n"]
 
     for i, job in enumerate(scored_jobs, 1):
         score = job.get("score", 0)
@@ -495,7 +495,7 @@ def build_graph() -> StateGraph:
 
 def main():
     print("=" * 60)
-    print("  🏹 Job Hunter Agent — LangGraph")
+    print("  🏹 Job Matching Agent — LangGraph")
     print("  Buscando ofertas AI/LLM en Barcelona...")
     print("=" * 60)
     print()
