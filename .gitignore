@@ -1,0 +1,12 @@
+.env
+venv/
+
+# Experimentos de aprendizaje
+memory_agent.py
+pipeline_tools.py
+rag_agent.py
+tools_agent.py
+memory.db*
+
+# Claude Code config
+.claude/
